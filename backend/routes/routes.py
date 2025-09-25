@@ -1,0 +1,126 @@
+from fastapi import APIRouter, Body, Form, UploadFile, File
+from controller.adminAppointmentController import appointmentList
+from controller.updateProfileController import updateProfileController
+from model.loginModel import LoginSchema
+from controller.loginController import loginController
+from controller.signupController import signupController
+from typing import Optional
+from controller.specialityInsertController import specialityInsertController
+from controller.fetchSpecialityController import fetchSpecialityController
+from controller.addDoctorController import addDoctorController
+from controller.fetchAllDoctorController import fetchAllDoctorController
+from controller.myappointmentController import myappointmentController
+from model.appointmentModel import AppointmentSchema
+from controller.fetchMyAppointmentController import fetchMyAppointmentController
+from controller.cancelBookingController import cancelBookingController
+from controller.addAdminControler import addAdminController
+from controller.findTotalPatient import findTotalPatient
+from controller.appointmentCount import totalAppointment
+
+
+router = APIRouter()
+
+@router.post('/signup')
+async def signup_router(
+    name: str = Form(...),
+    email: str = Form(...),
+    password: str = Form(...),
+    age: float = Form(...),
+    phone: str = Form(...),
+    gender: str = Form(...),
+    address: str = Form(...),
+    image: UploadFile = File(...),
+    role:str='patient'
+):
+    return await signupController(name, email, password, age, phone, gender, address, image, role)
+
+@router.post('/login')
+async def login_router(payload: LoginSchema):
+    return await loginController(payload)
+
+@router.patch('/myprofile')
+async def myprofile_router(
+    id: str = Form(...),
+    name: str = Form(...),
+    email: str = Form(...),
+    up_password: Optional[str] = Form(None),
+    phone: str = Form(...),
+    address: Optional[str] = Form(None),
+    image: Optional[UploadFile] = File(None)
+):
+    return await updateProfileController(id, name, email, up_password, phone, address, image)
+
+
+
+@router.post('/add-speciality')
+async def add_speciality_router(
+    speciality: str =Form(...),
+    image: UploadFile= File(...)
+):
+    return await  specialityInsertController(speciality, image)
+
+
+@router.get('/fetch-speciality')
+async def fetch_speciality_router():
+    return await fetchSpecialityController()
+
+
+@router.post('/add-doctor')
+async def add_doctor_router(
+    name: str =Form(...),
+    email: str= Form(...),
+    speciality: str =Form(...),
+    degree: str =Form(...),
+    experience: str = Form(...),
+    about: str= Form(...),
+    fees: int =Form(...),
+    address: str=Form(...),
+    image: UploadFile= File(...),
+    role:str='doctor'
+
+):
+    return await addDoctorController(name,email, speciality, degree, experience, about, fees,address,image, role)
+
+
+@router.get('/doctors')
+async def doctors_router():
+    return await fetchAllDoctorController()
+
+
+@router.post('/my-appointment')
+async def myappointment_router(payload:AppointmentSchema):
+    return await myappointmentController(payload)
+
+@router.get('/fetch-my-appointment')
+async def fetch_my_appointment_router(user_email: str):
+    return await fetchMyAppointmentController(user_email)
+
+
+@router.delete('/cancel-appointment/{appointment_id}')
+async def cancel_appointment_router(appointment_id:str):
+    return await cancelBookingController(appointment_id)
+
+
+@router.post('/admin')
+async def addAdminController_router(
+    name: str =File(...),
+    email: str =File(...),
+    password:str=File(...),
+    image: UploadFile = File(...),
+    role:str="admin"
+):
+    return await addAdminController(name, email,password,image, role)
+
+
+@router.get('/total-patient')
+async def TotalPatient():
+    return await findTotalPatient()
+
+@router.get('/todays-appointment')
+async def totalAppointmentCount():
+    return await totalAppointment()
+
+
+@router.get('/admin-appointment')
+async def allAppointment():
+    return await appointmentList()

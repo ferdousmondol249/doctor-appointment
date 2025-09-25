@@ -1,0 +1,72 @@
+import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import Home from './Pages/Home'
+import Doctor from './Pages/Doctor'
+import Contact from './Pages/Contact'
+import About from './Pages/About'
+import MyProfile from './Pages/MyProfile'
+import Login from './Pages/Login'
+import MyAppointment from './Pages/MyAppointment'
+import Appointment from './Pages/Appointment'
+import Navbar from './Components/Navbar'
+import SpecialityPage from './Pages/SpecialityPage'
+import Footer from './Components/Footer'
+import Signup from './Pages/Signup'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css';
+import Healthcare from './Pages/Healthcare'
+import Admin from './Pages/Admin'
+import React from 'react';
+import AdminAppointment from './Pages/AdminAppointment'
+import Dashboard from './Components/Dashboard'
+import DoctorForm from './Components/DoctorForm'
+import AddSpeciality from './Components/SpecialityForm'
+
+function App() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <ToastContainer 
+        position="top-right" 
+        autoClose={3000} 
+        hideProgressBar={false} 
+        newestOnTop={false} 
+        closeOnClick 
+        rtl={false} 
+        pauseOnFocusLoss 
+        draggable 
+        pauseOnHover 
+      />
+
+      
+      <main className="flex-1">
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path="/doctor" element={<Doctor />} />        
+          <Route path="/doctor/:speciality" element={<Doctor />} />  
+          <Route path='/contact' element={<Contact />} />
+          <Route path='/about' element={<About />} />
+          <Route path='/myprofile' element={<MyProfile />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/appointment' element={<MyAppointment />} />
+          <Route path='/appointment/:docId' element={<Appointment />} />
+          <Route path='/signup' element={<Signup/>}/>
+          <Route path='/healthcare' element={<Healthcare/>}/>
+          <Route path="/admin-panel/*" element={<Admin />}>
+            <Route
+              index
+              element={<Dashboard/>}/>
+            <Route path="appointments" element={<AdminAppointment />} />
+            <Route path="add-doctor" element={<DoctorForm/>} />
+            <Route path="add-speciality" element={<AddSpeciality/>} />
+            <Route path="feedback" element={<div>Feedback Component</div>} />
+        </Route>
+        </Routes>
+      </main>
+
+      
+      <Footer />
+    </div>
+  );
+}
+export default App
