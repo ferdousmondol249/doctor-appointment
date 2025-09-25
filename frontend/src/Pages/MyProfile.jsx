@@ -58,6 +58,8 @@ function MyProfile() {
 
       const data = await response.json();
 
+      console.log(data)
+
       if (response.ok) {
         setShowSuccess(true);
         setTimeout(() => setShowSuccess(false), 2000);

@@ -16,7 +16,10 @@ from controller.cancelBookingController import cancelBookingController
 from controller.addAdminControler import addAdminController
 from controller.findTotalPatient import findTotalPatient
 from controller.appointmentCount import totalAppointment
-
+from controller.feedbackController import feedback
+from controller.feedBackMarkController import feedbackMark
+from controller.fetchFeedBackController import fetchFeedback
+from controller.unreadFeedBackController import totalUnreadFeedback
 
 router = APIRouter()
 
@@ -124,3 +127,28 @@ async def totalAppointmentCount():
 @router.get('/admin-appointment')
 async def allAppointment():
     return await appointmentList()
+
+
+@router.post('/send-feedback')
+async def feedbackDoctor(
+    doctor_id: str = Form(...),
+    user_email: str = Form(...),
+    message: str = Form(...)
+):
+    return await feedback(doctor_id, user_email, message)
+
+
+
+@router.patch('/mark-feedback-seen/{feedback_id}')
+async def mark_feedback_seen(feedback_id:str):
+    return await feedbackMark(feedback_id)
+
+
+@router.get('/fetch-feedback')
+async def fetchFeedBackFunction():
+    return await fetchFeedback()
+
+
+@router.get('/total-unseen')
+async def total_unseenMessage():
+    return await totalUnreadFeedback()

@@ -5,6 +5,7 @@ import { AuthContext } from "../Context/AuthContex";
 import { toast } from "react-toastify";
 import RelatedDoctor from "../Components/ReleatedDoctor";
 import { assets } from "../assets/Images/assets";
+import FeedbackForm from "../Components/FeedbackForm";
 
 
 
@@ -91,13 +92,19 @@ function Appointment() {
     <div className="max-w-5xl mx-auto my-10 flex flex-col gap-10">
       {/* Doctor Info */}
       <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 flex flex-col md:flex-row gap-6">
-        <div className="md:w-1/3 flex justify-center items-start">
+      <div className="md:w-1/3 flex flex-col justify-center items-center">
           <img
             src={`http://localhost:8000/${doctorInformation.image}`}
             alt={doctorInformation.name}
             className="w-40 h-40 border-4 border-purple-200 object-cover shadow rounded-lg"
           />
-        </div>
+
+          {/* Doctor ID */}
+          <h1 className="mt-2 text-gray-700 text-sm font-medium">
+            {doctorInformation._id}
+          </h1>
+      </div>
+
         <div className="md:w-2/3 flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-800">{doctorInformation.name}</h2>
@@ -152,6 +159,19 @@ function Appointment() {
         <h2 className="text-2xl font-bold text-gray-800 mb-6">Related Doctors</h2>
         <RelatedDoctor docId={doctorInformation._id} speciality={doctorInformation.speciality} />
       </div>
+
+
+      <div>
+        {user && user.role === "patient" && (
+          <FeedbackForm
+            doctorId={doctorInformation._id}
+            userEmail={user.email}
+          />
+        )}
+      </div>
+
+
+
     </div>
   );
 }

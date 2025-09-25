@@ -1,5 +1,6 @@
 from DbConfig.db import doctor_collection, myappointment_collection, patient_collection
 from bson import ObjectId
+from datetime import datetime
 
 async def appointmentList():
     try:
@@ -38,10 +39,15 @@ async def appointmentList():
                 "appointment_date": appointment.get("date"),
                 "appointment_time": appointment.get("time"),
                 "online_payment": appointment.get("online_payment", False),
-
                 "patient": patient_info,
                 "doctor": doctor_info
             })
+
+        # -------- Sort by date & time --------
+        merged_appointments = sorted(
+            merged_appointments,
+            key=lambda x: datetime.strptime(f"{x['appointment_date']} {x['appointment_time']}", "%Y-%m-%d %H:%M")
+        )
 
         return {
             "data": merged_appointments,

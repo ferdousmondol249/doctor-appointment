@@ -1,5 +1,5 @@
 from fastapi import HTTPException, UploadFile, Form, File
-from DbConfig.db import patient_collection
+from DbConfig.db import patient_collection, admin_collection
 from passlib.context import CryptContext
 import shutil
 import os
@@ -19,60 +19,71 @@ async def updateProfileController(
     image: Optional[UploadFile] = File(None)
 ):
     try:
-        # Convert string id to ObjectId for MongoDB
+        # -------- Convert string id to ObjectId --------
         try:
             object_id = ObjectId(id)
         except:
             raise HTTPException(status_code=400, detail="Invalid user ID format")
         
-        # Find user by ObjectId
-        user = await patient_collection.find_one({"_id": object_id})
+        # -------- Check if the user is Admin first --------
+        user = await admin_collection.find_one({"_id": object_id})
+        collection_to_update = admin_collection  # Default to admin if found
+
+        if not user:
+            # If not admin, check in patient collection
+            user = await patient_collection.find_one({"_id": object_id})
+            collection_to_update = patient_collection
 
         if not user:
             raise HTTPException(status_code=404, detail="User not found")
 
-        # Keep existing image path as default
-        image_path = user.get("image",None)  
-        
-        # Handle image upload if provided
+        # -------- Keep existing image path as default --------
+        image_path = user.get("image", None)
+
+        # -------- Handle image upload --------
         if image:
             upload_dir = "upload"
             os.makedirs(upload_dir, exist_ok=True)
             image_path = f"{upload_dir}/{image.filename}"
 
-            # Save the uploaded image
             with open(image_path, "wb") as buffer:
                 shutil.copyfileobj(image.file, buffer)
 
-        existing_user= await patient_collection.find_one({"email": email, "_id": {"$ne": object_id}})
+        # -------- Ensure unique email --------
+        existing_user_admin = await admin_collection.find_one({
+            "email": email,
+            "_id": {"$ne": object_id}
+        })
+        existing_user_patient = await patient_collection.find_one({
+            "email": email,
+            "_id": {"$ne": object_id}
+        })
 
-        if existing_user:
+        if existing_user_admin or existing_user_patient:
             raise HTTPException(
                 status_code=400,
-                detail='This email is already taken by another account'
+                detail="This email is already taken by another account"
             )
 
-        # Prepare update data
+        # -------- Prepare update data --------
         update_data = {
             "name": name,
             "email": email,
             "phone": phone,
             "address": address,
-           
         }
 
-        # Handle password update
+        # Update password if provided
         if up_password:
-            hashed_password = pwd_context.hash(up_password)
-            update_data["password"] = hashed_password
+            update_data["password"] = pwd_context.hash(up_password)
         else:
             update_data["password"] = user["password"]
 
         if image_path:
-            update_data["image"]=image_path
+            update_data["image"] = image_path
 
-        # Update the user profile in database
-        result = await patient_collection.update_one(
+        # -------- Update user profile --------
+        result = await collection_to_update.update_one(
             {"_id": object_id},
             {"$set": update_data}
         )
@@ -80,23 +91,25 @@ async def updateProfileController(
         if result.modified_count == 0:
             raise HTTPException(status_code=400, detail="Failed to update profile")
 
-        # Get the updated user data
-        updated_user = await patient_collection.find_one({"_id": object_id})
+        # -------- Fetch updated user --------
+        updated_user = await collection_to_update.find_one({"_id": object_id})
         updated_user["_id"] = str(updated_user["_id"])
+
+        # Identify role dynamically
+        role = "Admin" if collection_to_update == admin_collection else "Patient"
 
         return {
             "status_code": 200,
+            "role": role,
             "data": updated_user,
-            "message": "Profile updated successfully"
+            "message": f"{role} profile updated successfully"
         }
 
     except HTTPException:
-        # Re-raise HTTP exceptions
         raise
     except Exception as e:
         raise HTTPException(
             status_code=500,
             detail=f"Profile update failed: {str(e)}"
         )
-        
-        
+
