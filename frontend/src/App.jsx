@@ -22,6 +22,7 @@ import Dashboard from './Components/Dashboard'
 import DoctorForm from './Components/DoctorForm'
 import AddSpeciality from './Components/SpecialityForm'
 import Feedback from './Components/Feedback'
+import ContactMessageShow from './Pages/ContactMessageShow'
 
 function App() {
   return (
@@ -61,6 +62,7 @@ function App() {
             <Route path="add-doctor" element={<DoctorForm/>} />
             <Route path="add-speciality" element={<AddSpeciality/>} />
             <Route path="feedback" element={<Feedback/>} />
+            <Route path='contact-message' element={<ContactMessageShow/>}/>
         </Route>
         </Routes>
       </main>

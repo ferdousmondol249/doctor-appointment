@@ -50,6 +50,14 @@ const Sidebar = () => {
             Feedback
           </NavLink>
         </li>
+        <li>
+          <NavLink
+            to="/admin-panel/contact-message"
+            className="block p-4 hover:bg-purple-700 w-full"
+          >
+            Contact Message
+          </NavLink>
+        </li>
       </ul>
     </div>
   );

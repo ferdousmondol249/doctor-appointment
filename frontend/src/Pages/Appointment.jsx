@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import RelatedDoctor from "../Components/ReleatedDoctor";
 import { assets } from "../assets/Images/assets";
 import FeedbackForm from "../Components/FeedbackForm";
+import UserComment from './../Components/UserComment';
 
 
 
@@ -169,6 +170,16 @@ function Appointment() {
           />
         )}
       </div>
+
+      <div>
+        <h1 className="text-center text-2xl font-semibold text-gray-800 py-4">
+          Comment Section :
+        </h1>
+        <UserComment doctor_id={docId}/>
+      </div>
+
+
+
 
 
 

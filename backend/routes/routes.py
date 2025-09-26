@@ -20,6 +20,9 @@ from controller.feedbackController import feedback
 from controller.feedBackMarkController import feedbackMark
 from controller.fetchFeedBackController import fetchFeedback
 from controller.unreadFeedBackController import totalUnreadFeedback
+from controller.doctorComment import doctorComment
+from model.contactMessageModel import ContactMessage
+from controller.contactMessageController import postContactMessage, totalNumberOfUnseenContact, getContactMessage
 
 router = APIRouter()
 
@@ -152,3 +155,21 @@ async def fetchFeedBackFunction():
 @router.get('/total-unseen')
 async def total_unseenMessage():
     return await totalUnreadFeedback()
+
+@router.get('/doctor-feedback/{doctor_id}')
+async def fetchDoctorFeedbackById(doctor_id:str):
+    return await doctorComment(doctor_id)
+
+
+@router.post("/contact-message")
+async def postContact(data:ContactMessage):
+    return await postContactMessage(data)
+
+
+@router.get('/unseen-message')
+async def unseenMessage():
+    return await totalNumberOfUnseenContact()
+
+@router.get('/get-contact-message')
+async def getmessage():
+    return await getContactMessage()

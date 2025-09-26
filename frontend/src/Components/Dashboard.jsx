@@ -3,6 +3,9 @@ import { FaUserMd, FaUsers, FaCalendarCheck, FaCommentDots } from "react-icons/f
 import { Link } from "react-router-dom";
 import { AppContext } from "../Context/AppContex";
 import Logo from "../assets/Images/Logo.png"
+import { FaEnvelopeOpenText } from "react-icons/fa";
+import { FaCalendarAlt } from "react-icons/fa";
+
 
 function AdminDashboard() {
 
@@ -47,7 +50,21 @@ function AdminDashboard() {
 
     // console.log(totalPatient)
     // console.log(totalAppointment)
-    console.log(totalUnreadMessage)
+    //console.log(totalUnreadMessage)
+
+    const [unseen, setUnseen]=useState(0)
+
+    const getTotalUnseenContact=async()=>{
+      await fetch("http://127.0.0.1:8000/unseen-message")
+      .then(res=> res.json())
+      .then(data=> setUnseen(data.total))
+      .catch(err=>console.log(err))
+  
+    }
+  
+    useEffect(()=>{
+      getTotalUnseenContact()
+    },[unseen])
 
 
 
@@ -96,6 +113,37 @@ function AdminDashboard() {
             Unread: {totalUnreadMessage}
           </p>
         </div>
+
+
+        <div className="bg-white shadow-md rounded-lg p-5 flex flex-col items-center hover:shadow-lg transition duration-300">
+            {/* Icon */}
+            <FaEnvelopeOpenText className="text-blue-600 text-3xl mb-2" />
+
+            {/* Title */}
+            <h2 className="font-bold text-lg">Contact Messages</h2>
+
+            {/* Unseen count */}
+            <p className="text-red-700 opacity-70 rounded-full px-3 py-1 text-sm font-medium mt-2">
+              Unseen: {unseen}
+            </p>
+      </div>
+
+
+
+      <div className="bg-white shadow-md rounded-lg p-5 flex flex-col items-center hover:shadow-lg transition duration-300">
+        {/* Icon */}
+        <FaCalendarAlt className="text-orange-500 text-3xl mb-2" />
+
+        {/* Title */}
+        <h2 className="font-bold text-sm">Pending Appointments</h2>
+
+        {/* Pending Count */}
+        <p className="text-orange-600 bg-orange-100 rounded-full px-3 py-1 text-sm font-medium mt-2">
+          Pending: 20
+        </p>
+    </div>
+
+
       </div>
 
       {/* Quick Actions */}

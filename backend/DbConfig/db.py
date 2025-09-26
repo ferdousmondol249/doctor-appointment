@@ -11,7 +11,7 @@ MONGODB_URI = os.getenv("MONGODB_URI")
 client = AsyncIOMotorClient(MONGODB_URI)
 
 
-print(MONGODB_URI)
+# print(MONGODB_URI)
 
 db = client["MediPortal"]
 patient_collection= db['patient']
@@ -20,3 +20,4 @@ doctor_collection=db['doctor']
 myappointment_collection=db['appointment']
 admin_collection= db['admin_admin']
 feedback_collection=db['feedback']
+contact_collection=db['contact']
