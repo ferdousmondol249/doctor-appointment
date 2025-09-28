@@ -23,6 +23,7 @@ import DoctorForm from './Components/DoctorForm'
 import AddSpeciality from './Components/SpecialityForm'
 import Feedback from './Components/Feedback'
 import ContactMessageShow from './Pages/ContactMessageShow'
+import FloatingChatIcon from './Components/FloatingChatIcon'
 
 function App() {
   return (
@@ -66,6 +67,8 @@ function App() {
         </Route>
         </Routes>
       </main>
+
+      <FloatingChatIcon/>
 
       
       <Footer />

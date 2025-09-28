@@ -15,7 +15,7 @@ from controller.fetchMyAppointmentController import fetchMyAppointmentController
 from controller.cancelBookingController import cancelBookingController
 from controller.addAdminControler import addAdminController
 from controller.findTotalPatient import findTotalPatient
-from controller.appointmentCount import totalAppointment
+from controller.appointmentCount import stillNotApprove, totalAppointment
 from controller.feedbackController import feedback
 from controller.feedBackMarkController import feedbackMark
 from controller.fetchFeedBackController import fetchFeedback
@@ -173,3 +173,7 @@ async def unseenMessage():
 @router.get('/get-contact-message')
 async def getmessage():
     return await getContactMessage()
+
+@router.get('/appointment-not-approve')
+async def getTotalNotApprove():
+    return await stillNotApprove()

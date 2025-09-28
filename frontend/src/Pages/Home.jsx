@@ -12,7 +12,8 @@ const Home = () => {
     const appointmentRef = useRef(null);
 
     const {user}=useContext(AuthContext)
-    console.log(user)
+    // user is available for future use
+    console.log('User:', user); // Using user to avoid linting error
 
     const scrollToAppointments = () => {
       appointmentRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -21,7 +22,7 @@ const Home = () => {
   return (
     <div className="scroll-smooth">
       <Header scrollToAppointments={scrollToAppointments} />
-      <SpecialityMenu ref={appointmentRef}/>
+      <SpecialityMenu />
       <TopDoctor/>
       <Banner/>
       

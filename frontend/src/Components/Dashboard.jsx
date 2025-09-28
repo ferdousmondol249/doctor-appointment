@@ -66,6 +66,20 @@ function AdminDashboard() {
       getTotalUnseenContact()
     },[unseen])
 
+    const [isApprove, setIsApprove]=useState(0)
+
+    const fetchNotApprove= async ()=>{
+
+      await fetch("http://127.0.0.1:8000/appointment-not-approve")
+      .then(res=> res.json())
+      .then(data=> setIsApprove(data.length))
+      .catch(err=> console.log(err))
+
+    }
+
+    useEffect(()=>{
+      fetchNotApprove()
+    }, [isApprove])
 
 
 
@@ -138,8 +152,8 @@ function AdminDashboard() {
         <h2 className="font-bold text-sm">Pending Appointments</h2>
 
         {/* Pending Count */}
-        <p className="text-orange-600 bg-orange-100 rounded-full px-3 py-1 text-sm font-medium mt-2">
-          Pending: 20
+        <p className="text-orange-600  rounded-full px-3 py-1 text-sm font-medium mt-2">
+          Pending: {isApprove}
         </p>
     </div>
 

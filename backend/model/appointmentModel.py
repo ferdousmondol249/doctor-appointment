@@ -6,3 +6,4 @@ class AppointmentSchema(BaseModel):
     time: str   
     date: str       
     online_pay: bool = False 
+    isApprove: bool= False
