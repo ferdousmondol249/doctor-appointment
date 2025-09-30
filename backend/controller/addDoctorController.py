@@ -1,8 +1,14 @@
 from fastapi import Form, UploadFile, File, HTTPException
 import os
 import shutil
+import secrets
+import string
+from passlib.context import CryptContext
 from bson import ObjectId
 from DbConfig.db import doctor_collection
+
+pwd_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
+
 
 async def addDoctorController(
     name: str = Form(...),
@@ -14,7 +20,8 @@ async def addDoctorController(
     fees: int = Form(...),
     address: str = Form(...),
     image: UploadFile = File(...),
-    role:str ='doctor'
+    role:str ='doctor',
+    password: str = "1234"
 ):
     try:
         upload_dir = "Doctor"
@@ -32,6 +39,9 @@ async def addDoctorController(
                 detail="Doctor is already Listed...!"
             )
 
+
+        hashed_password = pwd_context.hash(password)
+
         payload = {
             "name": name,
             "email": email,
@@ -42,17 +52,19 @@ async def addDoctorController(
             "fees": fees,
             "address": address,
             'role':role,
-            "image": image_path
+            "image": image_path,
+            "password": hashed_password
         }
 
         result = await doctor_collection.insert_one(payload)
         payload["_id"] = str(result.inserted_id)
 
-        return {
+        res = {
             "message": "New Doctor is Successfully added",
             "data": payload,
             "status_code": 200
         }
+        return res
 
     except HTTPException as he:
         raise he

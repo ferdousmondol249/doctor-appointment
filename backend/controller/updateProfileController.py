@@ -1,5 +1,5 @@
 from fastapi import HTTPException, UploadFile, Form, File
-from DbConfig.db import patient_collection, admin_collection
+from DbConfig.db import patient_collection, admin_collection, doctor_collection
 from passlib.context import CryptContext
 import shutil
 import os
@@ -33,6 +33,10 @@ async def updateProfileController(
             # If not admin, check in patient collection
             user = await patient_collection.find_one({"_id": object_id})
             collection_to_update = patient_collection
+
+            if not user:
+                user=await doctor_collection.find_one({"_id": object_id})
+                collection_to_update = doctor_collection
 
         if not user:
             raise HTTPException(status_code=404, detail="User not found")

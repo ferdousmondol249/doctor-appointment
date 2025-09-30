@@ -35,7 +35,14 @@ function Login() {
       console.log("Login success data:", data);
       login(data);
       toast.success("Login successful!");
-      navigate('/'); 
+      const role = data?.user?.role;
+      if (role === 'doctor') {
+        navigate('/doctor-panel');
+      } else if (role === 'admin') {
+        navigate('/admin-panel');
+      } else {
+        navigate('/');
+      }
   
     } catch (error) {
       console.error("Error:", error.message);

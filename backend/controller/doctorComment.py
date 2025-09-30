@@ -10,17 +10,15 @@ async def doctorComment(doctor_id):
     # print(doctor_id)
 
     try:
-        res=await feedback_collection.find({"doctor_id":doctor_id}).sort("createdAt", -1).to_list(length=10)
+        res = await feedback_collection.find({"doctor_id": doctor_id}).sort("createAt", -1).to_list(length=10)
 
-        payload=[]
+        payload = []
         for r in res:
-            r['_id']=str(r['_id'])
-
-            p={
-                "userEmail":r["userEmail"],
-                "message":r["message"]
+            r['_id'] = str(r['_id'])
+            p = {
+                "userEmail": r.get("userEmail"),
+                "message": r.get("message")
             }
-
             payload.append(p)
 
         return{

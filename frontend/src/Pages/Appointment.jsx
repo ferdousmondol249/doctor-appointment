@@ -22,6 +22,7 @@ function Appointment() {
 
   const [appointmentDate, setAppointmentDate] = useState("");
   const [appointmentTime, setAppointmentTime] = useState("");
+  const [commentsRefreshKey, setCommentsRefreshKey] = useState(0);
 
   // Load doctor info
   useEffect(() => {
@@ -162,12 +163,16 @@ function Appointment() {
       </div>
 
 
-      <div>
+      <div className="mt-8">
         {user && user.role === "patient" && (
-          <FeedbackForm
-            doctorId={doctorInformation._id}
-            userEmail={user.email}
-          />
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Leave Feedback</h2>
+            <FeedbackForm
+              doctorId={doctorInformation._id}
+              userEmail={user.email}
+              onFeedbackSent={() => setCommentsRefreshKey((k) => k + 1)}
+            />
+          </div>
         )}
       </div>
 
@@ -175,7 +180,7 @@ function Appointment() {
         <h1 className="text-center text-2xl font-semibold text-gray-800 py-4">
           Comment Section :
         </h1>
-        <UserComment doctor_id={docId}/>
+        <UserComment doctor_id={docId} refreshKey={commentsRefreshKey} />
       </div>
 
 

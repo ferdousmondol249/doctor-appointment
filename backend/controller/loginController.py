@@ -2,7 +2,7 @@
 
 from dotenv import load_dotenv
 from fastapi import HTTPException
-from DbConfig.db import admin_collection, patient_collection
+from DbConfig.db import admin_collection, patient_collection, doctor_collection
 from passlib.context import CryptContext
 import os
 from jose import jwt
@@ -35,10 +35,9 @@ async def loginController(payload: LoginSchema):
     try:
         user=await admin_collection.find_one({"email":email})
         if not user:
-            # if not user:
-            #     user = await doctor_collection.find_one({"email": email})
-            if not user:
-                user = await patient_collection.find_one({"email": email})
+            user = await doctor_collection.find_one({"email": email})
+        if not user:
+            user = await patient_collection.find_one({"email": email})
                 
 
         if not user:

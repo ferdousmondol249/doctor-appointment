@@ -34,6 +34,15 @@ const Sidebar = () => {
             Add Doctor
           </NavLink>
         </li>
+
+        <li>
+          <NavLink
+            to="/admin-panel/delete-doctor"
+            className="block p-4 hover:bg-purple-700 w-full"
+          >
+            Delete Doctor
+          </NavLink>
+        </li>
         <li>
           <NavLink
             to="/admin-panel/add-speciality"

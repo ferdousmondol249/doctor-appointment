@@ -1,27 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
-function UserComment({ doctor_id }) {
+function UserComment({ doctor_id, refreshKey = 0 }) {
   const [comment, setComment] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchComment = async () => {
+  const fetchComment = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`http://127.0.0.1:8000/doctor-feedback/${doctor_id}`);
       const data = await res.json();
-      setComment(data.data); // Backend থেকে আসা comment data state এ সেট করা
+      setComment(Array.isArray(data?.data) ? data.data : []);
     } catch (err) {
       console.error(err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [doctor_id]);
 
   useEffect(() => {
     if (doctor_id) {
       fetchComment();
     }
-  }, [doctor_id]);
+    // Re-run when refreshKey changes to dynamically refresh list after new feedback
+  }, [doctor_id, refreshKey, fetchComment]);
 
   return (
     <div className="p-6  mx-auto bg-slate-200 shadow-lg rounded-xl">
