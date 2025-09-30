@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState, useContext } from "react";
 import { AppContext } from "../Context/AppContex.jsx";
+import { AuthContext } from "../Context/AuthContex.jsx";
 
 const Bar = ({ label, value, max, color = "#6b21a8" }) => (
   <div className="mb-2">
@@ -18,15 +19,16 @@ const Bar = ({ label, value, max, color = "#6b21a8" }) => (
 
 const DoctorDashboard = () => {
   const { API } = useContext(AppContext);
+  const { user } = useContext(AuthContext);
   const [doctor, setDoctor] = useState(null);
   const [appointments, setAppointments] = useState([]);
   const [feedbacks, setFeedbacks] = useState([]);
 
-  // Try to detect doctor email from localStorage (adjust key if you use a different one)
+  // Prefer authenticated user's email; fallback to localStorage if not available
   const doctorEmail =
-    localStorage.getItem("doctor_email") ||
-    localStorage.getItem("email") ||
-    "";
+    (user?.email || "").trim() ||
+    (localStorage.getItem("doctor_email") || "").trim() ||
+    (localStorage.getItem("email") || "").trim();
 
   // Load doctor basic info (id) via /doctor-check
   useEffect(() => {
@@ -98,7 +100,7 @@ const DoctorDashboard = () => {
   const apptDate = (a) => {
     try {
       return new Date(`${a.date}T${(a.time || "00:00").padStart(5, "0")}:00`);
-    } catch (_) {
+    } catch {
       return new Date(a.date);
     }
   };
@@ -150,13 +152,25 @@ const DoctorDashboard = () => {
     return count;
   }, [appointments, startOfMonth, startOfNextMonth]);
 
-  // Sentiment simple split
+  // Sentiment simple split (English + Bangla keywords)
   const positiveWords = useMemo(
-    () => ["good", "great", "excellent", "amazing", "helpful", "kind", "best", "positive"],
+    () => [
+      // English
+      "good", "great", "excellent", "amazing", "helpful", "kind", "best", "positive", "impressive",
+      // Bangla (roman + unicode)
+      "bhalo", "valo", "uttam", "osadharon", "sahara", "vinoy", "shrestho",
+      "ভাল", "ভালো", "উত্তম", "অসাধারণ", "সহায়ক", "সাহায্যকারী", "ভদ্র", "শ্রেষ্ঠ", "দারুন", "দারুণ"
+    ],
     []
   );
   const negativeWords = useMemo(
-    () => ["bad", "poor", "rude", "worst", "negative", "late", "terrible"],
+    () => [
+      // English
+      "bad", "poor", "rude", "worst", "negative", "late", "terrible", "awful",
+      // Bangla (roman + unicode)
+      "kharap", "baje", "deri", "oshobhidha", "kharap byabohar",
+      "খারাপ", "বাজে", "দেরি", "অসভ্য", "অসহযোগিতা", "অসন্তুষ্ট", "ভয়ানক", "ভয়ংকর"
+    ],
     []
   );
 
@@ -188,15 +202,15 @@ const DoctorDashboard = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div className="bg-white rounded shadow p-4">
-          <h3 className="font-semibold mb-1">✅ Upcoming Appointments (আজ/আগামী সপ্তাহে)</h3>
+          <h3 className="font-semibold mb-1">✅ Upcoming Appointments</h3>
           <div className="text-2xl font-bold">{upcomingToday}</div>
         </div>
         <div className="bg-white rounded shadow p-4">
-          <h3 className="font-semibold mb-1">✅ Completed Appointments (সাপ্তাহিক)</h3>
+          <h3 className="font-semibold mb-1">✅ Completed Appointments</h3>
           <div className="text-2xl font-bold">{completedWeekly}</div>
         </div>
         <div className="bg-white rounded shadow p-4">
-          <h3 className="font-semibold mb-1">✅ Completed Appointments (মাসিক)</h3>
+          <h3 className="font-semibold mb-1">✅ Completed Appointments</h3>
           <div className="text-2xl font-bold">{completedMonthly}</div>
         </div>
       </div>
@@ -231,7 +245,7 @@ const DoctorDashboard = () => {
 
         <div className="bg-white rounded shadow p-4">
           <h3 className="font-semibold mb-3">📊 Status Overview</h3>
-          <Bar label={`Completed (${completedMonthly})`} value={completedMonthly} max={maxStatus} color="#16a34a" />
+          <Bar label={`Completed (Weekly) (${completedWeekly})`} value={completedWeekly} max={maxStatus} color="#16a34a" />
           <Bar label={`Upcoming (${upcomingToday})`} value={upcomingToday} max={maxStatus} color="#7c3aed" />
           <Bar label={`Cancelled (${cancelledTotal})`} value={cancelledTotal} max={maxStatus} color="#f59e0b" />
         </div>
