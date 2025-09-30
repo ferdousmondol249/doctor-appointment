@@ -21,6 +21,7 @@ const Doctor = () => {
   }, [allDoctor]);
 
   const [filterDoc, setFilterDoc] = useState([]);
+  const [q, setQ] = useState("");
 
   // Filter whenever allDoctor or route param changes
   useEffect(() => {
@@ -45,6 +46,15 @@ const Doctor = () => {
       navigate(`/doctor/${specSlug}`);
     }
   };
+
+  const visibleDocs = useMemo(() => {
+    if (!q.trim()) return filterDoc;
+    const term = q.toLowerCase();
+    return filterDoc.filter(d =>
+      (d?.name || "").toLowerCase().includes(term) ||
+      (d?.speciality || "").toLowerCase().includes(term)
+    );
+  }, [q, filterDoc]);
 
   return (
     <div className="flex flex-col md:flex-row gap-6 p-6">
@@ -73,15 +83,25 @@ const Doctor = () => {
 
       {/* Main list */}
       <div className="w-full md:w-3/4">
-        <h2 className="text-2xl font-bold mb-6 text-gray-700">
+        {/* Top row: Search bar (centered) */}
+        <div className="flex justify-center mb-3">
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search by name or speciality"
+            className="w-full sm:w-[28rem] md:w-[32rem] rounded-lg px-4 py-2 border border-purple-300 bg-purple-50 placeholder-purple-400 text-purple-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
+        </div>
+        {/* Next row: Heading (left aligned) */}
+        <h2 className="text-2xl font-bold text-gray-700 mb-4">
           Browse Doctors {speciality ? `(${deslug(speciality)})` : ""}
         </h2>
 
-        {!filterDoc.length ? (
+        {!visibleDocs.length ? (
           <p className="text-gray-500">No doctors available for this speciality.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filterDoc.map((item) => (
+            {visibleDocs.map((item) => (
               <div
                 key={item._id}
                 onClick={() => navigate(`/appointment/${item._id}`)}

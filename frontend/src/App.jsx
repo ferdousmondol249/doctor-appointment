@@ -15,15 +15,19 @@ import Signup from './Pages/Signup'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css';
 import Healthcare from './Pages/Healthcare'
-import Admin from './Pages/Admin'
 import React from 'react';
 import AdminAppointment from './Pages/AdminAppointment'
 import Dashboard from './Components/Dashboard'
 import DoctorForm from './Components/DoctorForm'
 import AddSpeciality from './Components/SpecialityForm'
-import Feedback from './Components/Feedback'
+import Admin from './Pages/Admin'
 import ContactMessageShow from './Pages/ContactMessageShow'
 import FloatingChatIcon from './Components/FloatingChatIcon'
+import AdminFeedback from './Pages/AdminFeedback'
+import DeleteDoctor from './Pages/DeleteDoctor'
+import DoctorPanel from './Pages/DoctorPanel'
+import DoctorAppointments from './Pages/DoctorAppointments'
+import DoctorFeedback from './Pages/DoctorFeedback'
 
 function App() {
   return (
@@ -41,7 +45,6 @@ function App() {
         pauseOnHover 
       />
 
-      
       <main className="flex-1">
         <Routes>
           <Route path='/' element={<Home />} />
@@ -55,22 +58,24 @@ function App() {
           <Route path='/appointment/:docId' element={<Appointment />} />
           <Route path='/signup' element={<Signup/>}/>
           <Route path='/healthcare' element={<Healthcare/>}/>
+          <Route path='/doctor-panel/*' element={<DoctorPanel/>}>
+            <Route index element={<DoctorAppointments/>} />
+            <Route path='feedback' element={<DoctorFeedback/>} />
+          </Route>
           <Route path="/admin-panel/*" element={<Admin />}>
-            <Route
-              index
-              element={<Dashboard/>}/>
+            <Route index element={<Dashboard/>} />
             <Route path="appointments" element={<AdminAppointment />} />
             <Route path="add-doctor" element={<DoctorForm/>} />
+            <Route path="delete-doctor" element={<DeleteDoctor/>} />
             <Route path="add-speciality" element={<AddSpeciality/>} />
-            <Route path="feedback" element={<Feedback/>} />
+            <Route path="feedback" element={<AdminFeedback/>} />
             <Route path='contact-message' element={<ContactMessageShow/>}/>
-        </Route>
+          </Route>
         </Routes>
       </main>
 
       <FloatingChatIcon/>
 
-      
       <Footer />
     </div>
   );

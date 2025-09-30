@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function FeedbackForm({ doctorId, userEmail }) {
+function FeedbackForm({ doctorId = "123", userEmail = "user@gmail.com", onFeedbackSent }) {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState({ type: "", message: "" });
 
@@ -23,7 +23,7 @@ function FeedbackForm({ doctorId, userEmail }) {
     formData.append("message", message);
 
     try {
-      const res = await fetch("http://localhost:8000/send-feedback", {
+      const res = await fetch("http://127.0.0.1:8000/send-feedback", {
         method: "POST",
         body: formData,
       });
@@ -32,6 +32,9 @@ function FeedbackForm({ doctorId, userEmail }) {
       if (res.ok) {
         setStatus({ type: "success", message: "Feedback sent successfully!" });
         setMessage(""); // reset textarea
+
+        // ✅ Feedback list refresh
+        if (onFeedbackSent) onFeedbackSent();
       } else {
         setStatus({ type: "error", message: data.detail || "Failed to send feedback." });
       }
@@ -46,7 +49,6 @@ function FeedbackForm({ doctorId, userEmail }) {
       <h2 className="text-lg font-bold mb-2">Send Feedback</h2>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        {/* Read-only User Email */}
         <input
           type="email"
           value={userEmail}
@@ -54,7 +56,6 @@ function FeedbackForm({ doctorId, userEmail }) {
           className="p-2 border rounded bg-gray-100 cursor-not-allowed"
         />
 
-        {/* Feedback Message */}
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}

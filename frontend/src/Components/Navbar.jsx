@@ -70,9 +70,13 @@ const Navbar = () => {
                     user && (
                       <>
                         <Link to="/myprofile" className="block px-4 py-2 hover:bg-purple-100">My Profile</Link>
-                        {user.role === 'patient' ? (
+                        {user.role === 'patient' && (
                           <button onClick={handleMyAppointment} className="block px-4 py-2 hover:bg-purple-100">My Appointments</button>
-                        ) : (
+                        )}
+                        {user.role === 'doctor' && (
+                          <Link to="/doctor-panel" className="block px-4 py-2 hover:bg-purple-100">Doctor Panel</Link>
+                        )}
+                        {user.role === 'admin' && (
                           <Link to="/admin-panel" className="block px-4 py-2 hover:bg-purple-100">Admin Panel</Link>
                         )}
                       </>
