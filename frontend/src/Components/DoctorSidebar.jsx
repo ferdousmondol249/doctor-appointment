@@ -11,6 +11,11 @@ const DoctorSidebar = () => {
       <ul className="flex-1 flex flex-col">
         <li>
           <NavLink to="/doctor-panel" end className="block p-4 hover:bg-blue-700 w-full">
+            Dashboard
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/doctor-panel/appointments" className="block p-4 hover:bg-blue-700 w-full">
             My Appointments
           </NavLink>
         </li>

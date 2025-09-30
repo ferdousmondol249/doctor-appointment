@@ -10,7 +10,6 @@ import MyAppointment from './Pages/MyAppointment'
 import Appointment from './Pages/Appointment'
 import Navbar from './Components/Navbar'
 import SpecialityPage from './Pages/SpecialityPage'
-import Footer from './Components/Footer'
 import Signup from './Pages/Signup'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css';
@@ -28,6 +27,8 @@ import DeleteDoctor from './Pages/DeleteDoctor'
 import DoctorPanel from './Pages/DoctorPanel'
 import DoctorAppointments from './Pages/DoctorAppointments'
 import DoctorFeedback from './Pages/DoctorFeedback'
+import DoctorDashboard from './Components/DoctorDashboard'
+import Footer from './Components/Footer'
 
 function App() {
   return (
@@ -58,10 +59,13 @@ function App() {
           <Route path='/appointment/:docId' element={<Appointment />} />
           <Route path='/signup' element={<Signup/>}/>
           <Route path='/healthcare' element={<Healthcare/>}/>
+
           <Route path='/doctor-panel/*' element={<DoctorPanel/>}>
-            <Route index element={<DoctorAppointments/>} />
+            <Route index element={<DoctorDashboard/>} />
+            <Route path='appointments' element={<DoctorAppointments/>} />
             <Route path='feedback' element={<DoctorFeedback/>} />
           </Route>
+
           <Route path="/admin-panel/*" element={<Admin />}>
             <Route index element={<Dashboard/>} />
             <Route path="appointments" element={<AdminAppointment />} />
