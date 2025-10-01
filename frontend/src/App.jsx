@@ -15,6 +15,7 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css';
 import Healthcare from './Pages/Healthcare'
 import React from 'react';
+import ForgotPassword from './Pages/ForgotPassword'
 import AdminAppointment from './Pages/AdminAppointment'
 import Dashboard from './Components/Dashboard'
 import DoctorForm from './Components/DoctorForm'
@@ -55,6 +56,7 @@ function App() {
           <Route path='/about' element={<About />} />
           <Route path='/myprofile' element={<MyProfile />} />
           <Route path='/login' element={<Login />} />
+          <Route path='/forgot-password' element={<ForgotPassword />} />
           <Route path='/appointment' element={<MyAppointment />} />
           <Route path='/appointment/:docId' element={<Appointment />} />
           <Route path='/signup' element={<Signup/>}/>

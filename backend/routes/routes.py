@@ -4,6 +4,7 @@ from controller.updateProfileController import updateProfileController
 from model.loginModel import LoginSchema
 from controller.loginController import loginController
 from controller.signupController import signupController
+from controller.password_reset_controller import request_password_reset, confirm_password_reset, send_test_email
 from typing import Optional
 from controller.specialityInsertController import specialityInsertController
 from controller.fetchSpecialityController import fetchSpecialityController
@@ -57,6 +58,24 @@ async def signup_router(
 @router.post('/login')
 async def login_router(payload: LoginSchema):
     return await loginController(payload)
+
+# -------- Password Reset (Email OTP) --------
+@router.post('/password/reset/request')
+async def password_reset_request(email: str = Body(..., embed=True)):
+    return await request_password_reset(email)
+
+@router.post('/password/reset/confirm')
+async def password_reset_confirm(
+    email: str = Body(..., embed=True),
+    code: str = Body(..., embed=True),
+    new_password: str = Body(..., embed=True)
+):
+    return await confirm_password_reset(email, code, new_password)
+
+# Dev: test SMTP quickly
+@router.post('/password/reset/test-email')
+async def password_reset_test_email(to: str = Body(..., embed=True)):
+    return await send_test_email(to)
 
 @router.patch('/myprofile')
 async def myprofile_router(
@@ -232,3 +251,5 @@ async def admin_doctors_by_speciality_router():
 @router.get('/admin/patients-by-speciality')
 async def admin_patients_by_speciality_router():
     return await patientsBySpeciality()
+
+
