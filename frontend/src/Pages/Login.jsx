@@ -9,6 +9,8 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Forgot password moved to dedicated page
+
 
 
 
@@ -50,6 +52,8 @@ function Login() {
       
     }
   };
+
+  // (reset flow handled in /forgot-password)
   
     
 
@@ -96,6 +100,13 @@ function Login() {
               Login
             </button>
           </form>
+
+          {/* Forgot password link to dedicated page */}
+          <div className="mt-3">
+            <Link to="/forgot-password" className="text-sm text-purple-600 hover:underline">
+              Forgot password?
+            </Link>
+          </div>
 
           <p className="mt-4 text-gray-500 text-sm">
         Don't have an account?{" "}
